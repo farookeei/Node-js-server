@@ -4,8 +4,9 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 
 const app = express();
-const todoRoutes = require('./routes/todoRoutes');
-app.use('/todos', todoRoutes);
+
+
+
 app.use(cors());
 app.use(express.json());
 
@@ -23,3 +24,16 @@ mongoose.connect(MONGO_URI)
     console.error("Mongo connection error", err);
     process.exit(1);
   });
+
+const errorHandler = require('./middleware/error_handler');
+app.use(errorHandler);
+
+const todoRoutes = require('./routes/todo_routes');
+app.use('/todos', todoRoutes);
+
+const authRoutes = require('./routes/auth_routes');
+app.use('/auth', authRoutes);
+
+
+
+
